@@ -17,8 +17,8 @@ Implement a Java 11+ Maven library (`com.camunda.client`) that provides a type-s
     - _Requirements: 1.1_
 
 
-- [ ] 2. Implement core infrastructure — configuration and auth
-  - [ ] 2.1 Implement `CamundaClientConfig` with builder pattern
+- [x] 2. Implement core infrastructure — configuration and auth
+  - [x] 2.1 Implement `CamundaClientConfig` with builder pattern
     - Immutable fields: `baseUrl`, `authProvider`, `connectTimeout` (default 10 s), `readTimeout` (default 30 s)
     - `build()` validates: non-null/non-blank `baseUrl`; timeout range [1 ms, 300 000 ms]; non-null `authProvider`
     - Throw `IllegalArgumentException` with descriptive messages on any violation
@@ -29,11 +29,11 @@ Implement a Java 11+ Maven library (`com.camunda.client`) that provides a type-s
   - [ ]* 2.3 Write property test for connect/read timeout range validation (Property 6)
     - **Property 6: Connect and Read Timeout Range Validation**
     - **Validates: Requirements 1.9, 1.10**
-  - [ ] 2.4 Implement `AuthProvider` interface and `NoAuthProvider`
+  - [x] 2.4 Implement `AuthProvider` interface and `NoAuthProvider`
     - `AuthProvider.getAuthorizationHeader()` returns `String` (nullable)
     - `NoAuthProvider` returns `null`
     - _Requirements: 1.7_
-  - [ ] 2.5 Implement `BasicAuthProvider`
+  - [x] 2.5 Implement `BasicAuthProvider`
     - Constructor validates non-blank username and password; throws `IllegalArgumentException` otherwise
     - `getAuthorizationHeader()` returns `"Basic " + Base64(username:password)` using UTF-8
     - _Requirements: 1.3, 1.4_
@@ -43,7 +43,7 @@ Implement a Java 11+ Maven library (`com.camunda.client`) that provides a type-s
   - [ ]* 2.7 Write property test for `BasicAuthProvider` blank credential rejection (Property 3)
     - **Property 3: Basic Auth Rejects Blank Credentials**
     - **Validates: Requirements 1.4**
-  - [ ] 2.8 Implement `OAuth2AuthProvider`
+  - [x] 2.8 Implement `OAuth2AuthProvider`
     - Constructor accepts `tokenEndpoint`, `clientId`, `clientSecret`
     - Fetches token via `POST` to token endpoint using `java.net.http.HttpClient`
     - Caches token; refreshes when remaining lifetime ≤ 30 s
@@ -58,8 +58,8 @@ Implement a Java 11+ Maven library (`com.camunda.client`) that provides a type-s
     - **Validates: Requirements 1.6**
 
 
-- [ ] 3. Implement core infrastructure — HTTP layer and serialization
-  - [ ] 3.1 Implement `JacksonMapper`
+- [x] 3. Implement core infrastructure — HTTP layer and serialization
+  - [x] 3.1 Implement `JacksonMapper`
     - Singleton `ObjectMapper` with `JavaTimeModule`, `WRITE_DATES_AS_TIMESTAMPS` disabled, `FAIL_ON_UNKNOWN_PROPERTIES` false, `FAIL_ON_NULL_FOR_PRIMITIVES` false, `Include.ALWAYS`
     - Public `serialize(Object)` → `String` and `deserialize(String, Class<T>)` → `T` helpers
     - Throws `ApiException` with message containing `"deserialization failed"` and target class name on `JsonProcessingException`
@@ -76,12 +76,12 @@ Implement a Java 11+ Maven library (`com.camunda.client`) that provides a type-s
   - [ ]* 3.5 Write property test for ISO-8601 date/time round-trip (Property 19)
     - **Property 19: ISO-8601 Date/Time Round-Trip**
     - **Validates: Requirements 12.6**
-  - [ ] 3.6 Implement `ApiResponse<T>`, `ProblemDetail`, and `ApiException`
+  - [x] 3.6 Implement `ApiResponse<T>`, `ProblemDetail`, and `ApiException`
     - `ApiResponse<T>`: final class with `body` (nullable) and `statusCode`
     - `ProblemDetail`: RFC 9457 POJO with `type`, `title`, `status`, `detail`, `instance`
     - `ApiException extends RuntimeException`: three constructors (ProblemDetail, raw body, wrapped cause); 503 message includes `"retry"`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5_
-  - [ ] 3.7 Implement `HttpAdapter`
+  - [x] 3.7 Implement `HttpAdapter`
     - Owns `java.net.http.HttpClient` instance built from `CamundaClientConfig` timeouts
     - Methods: `get`, `post`, `postMultipart`, `delete`, `patch`, `put`
     - `buildRequest()` injects `Authorization` header (from `AuthProvider`), `Content-Type: application/json` on POST/PUT/PATCH, `Accept: application/json` on all requests
@@ -123,11 +123,11 @@ Implement a Java 11+ Maven library (`com.camunda.client`) that provides a type-s
     - Test: 503 throws `ApiException` with message containing `"retry"`
     - _Requirements: 2.1, 2.2, 2.3_
 
-- [ ] 7. Implement user domain — models and service
-  - [ ] 7.1 Implement `CreateUserRequest` model
+- [x] 7. Implement user domain — models and service
+  - [x] 7.1 Implement `CreateUserRequest` model
     - Fields: `username`, `password`, `name`, `email` with explicit `@JsonProperty` annotations
     - _Requirements: 3.7_
-  - [ ] 7.2 Implement `UserService`
+  - [x] 7.2 Implement `UserService`
     - `createUser(CreateUserRequest)` validates non-blank username, password, email and non-null name; throws `IllegalArgumentException` pre-flight; sends `POST /v2/users` → `ApiResponse<Void>`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6_
   - [ ]* 7.3 Write property test for `CreateUserRequest` input validation (Property 7)
@@ -136,7 +136,7 @@ Implement a Java 11+ Maven library (`com.camunda.client`) that provides a type-s
   - [ ]* 7.4 Write property test for `CreateUserRequest` JSON serialization (Property 8)
     - **Property 8: CreateUserRequest JSON Serialization**
     - **Validates: Requirements 3.7**
-  - [ ]* 7.5 Write WireMock unit tests for `UserService`
+  - [x] 7.5 Write WireMock unit tests for `UserService`
     - Test: 204 success
     - Test: 409 conflict throws `ApiException` with status 409
     - _Requirements: 3.1, 3.2_
